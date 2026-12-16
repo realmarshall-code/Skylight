@@ -1,0 +1,25 @@
+services:
+  dashboard:
+    build: .
+    image: skylight:1.0.8
+    network_mode: host
+    environment:
+      BIND: 198.51.100.50
+      CONTROL: /control
+      DATA: /data
+    volumes:
+      - ./control:/control:ro
+      - logs:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "3"
+volumes:
+  logs: {}
+

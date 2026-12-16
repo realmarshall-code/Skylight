@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyLight · Outdoor lights</title><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script><script defer src="/studio.js"></script></head>
+<body><main>
+<header><b>✦ &nbsp;SkyLight</b><span>v1.0.8</span><button id="toggle" class="ghost">Switch mode</button><span hidden></span></header>
+
+<p role="alert"></p>
+<section hidden>
+<div class="hero"><div><small id="mode"></small><h1>Outdoor lights</h1><strong id="group"></strong><p id="count"></p></div>
+<figure><svg id="house" viewBox="0 0 740 362" role="img" aria-labelledby="roofState">
+<defs><g id="windowPair"><rect width="27" height="52" rx="1"/><path d="M0 24H27M13.5 0V24M0 12H27M-6 0V52M33 0V52"/></g>
+<radialGradient id="porch"><stop stop-color="#91c8ed" stop-opacity=".09"/><stop offset="1" stop-color="#91c8ed" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="395" cy="203" rx="342" ry="147" fill="url(#porch)" stroke="none"/>
+<path d="M12 350H728M36 350V242M287 350V242M82 185V160M65 160L141 117M164 109L242 69H353M473 58H550L716 139M699 139V350M280 149L410 14L474 77M407 141L481 68L551 139M23 241L155 104L295 241M24 242H64M247 242H303M65 160H100M208 155H283V150H405V142H444M518 139H716M304 244V350M405 144V350M553 141V350"/>
+<g class="detail"><path d="M30 243L155 114L287 243M291 148L410 24L468 81M417 140L481 78L541 139M389 56H431M395 50H425M401 44H419M317 234L331 217H381L396 234ZM320 234V350M391 234V350M424 253L443 228H526L548 253ZM430 253V350M540 253V350M454 349V262H517V349M485 262V349M464 212V169A18 18 0 0 1 500 169V212ZM464 172H500M482 150V172"/>
+<use href="#windowPair" x="142" y="155"/><use href="#windowPair" x="79" y="273"/><use href="#windowPair" x="207" y="273"/><use href="#windowPair" x="324" y="163"/><use href="#windowPair" x="358" y="163"/><use href="#windowPair" x="575" y="154"/><use href="#windowPair" x="649" y="154"/><use href="#windowPair" x="575" y="274"/><use href="#windowPair" x="649" y="274"/><use href="#windowPair" x="325" y="264"/><use href="#windowPair" x="358" y="264"/>
+</g><g id="bulbs" stroke="none"/></svg><figcaption id="roofState"></figcaption></figure></div>
+<article class="tonight"><div class="bar"><small>New York City · Eastern time</small><button class="ghost" id="enable">Enable schedule</button></div>
+<h2 id="tonight"></h2><div id="night"></div><p id="next"></p><p id="last"></p></article>
+<div id="noticeTrial" hidden><span id="timerLabel"></span> <button id="stopTrial">Cancel test</button></div>
+<p id="sceneState"></p><nav><button data-page="home" class="selected">Home</button><button data-page="studio">Light designer</button><button data-page="routine">Default routine</button><button data-page="calendar">Calendar</button><button data-page="events">Scheduled events</button><button data-page="manual">Settings</button></nav>
+<div id="home" class="page"><div class="bar"><div><h2>Saved schemes</h2><p id="due"></p></div><button id="resume">Resume schedule</button></div><div id="tiles"></div></div>
+<div id="studio" class="page" hidden>
+<article>
+<div class="bar"><h2>Light designer</h2><small>Both strands</small></div>
+<p>One layout per strand · 6 segments × 12 lights · Numbered from the controller</p>
+<div class="inputs"><label>Saved schemes<select id="saved"><option value="">Select a scheme</option></select></label><button id="createScheme">+ New scheme</button></div>
+<label>Scheme name<input id="designName" maxlength="48" placeholder="Name your new scheme"></label>
+<div class="checks"><button id="keep">Save</button><button id="copyScheme" class="ghost">Save as</button><button id="resetScheme" class="ghost">Cancel</button><button id="removeScheme" class="ghost bad">Delete</button></div>
+<p id="schemeUsage"></p>
+<div class="inputs"><label>Effect<select id="effect"><option value="white">White temperature</option><option value="solid">Solid RGB</option><option value="static">Static</option><option value="forward">Chase forward</option><option value="reverse">Chase reverse</option><option value="cycle">Colour cycle</option><option value="twinkle">Twinkle</option><option value="breathe">Breathe</option><option value="christmas">Christmas · factory</option></select></label>
+<label>Brightness (%)<input id="schemeBrightness" type="number" required min="1" max="100" value="100"></label>
+<label id="tempField">White (K)<input id="schemeTemp" type="number" required min="2700" max="6500" value="4200"></label>
+<label id="solidField">RGB colour<input id="solidColor" type="color" value="#ff6633"></label>
+<label id="speedField">Speed <span id="speedNum"></span><input type="range" id="speed" min="1" max="100" value="25"></label>
+<button id="animate" class="ghost">Preview motion</button></div>
+<div id="tools">
+<div class="inputs"><label>Paint<select id="brush"><option value="1">One light</option><option value="12">Whole segment</option></select></label>
+<label>RGB colour<input type="color" id="ink" value="#ff2536"></label><button id="flood" class="ghost">Fill all</button><button id="undo" class="ghost">Undo</button></div>
+<div id="swatch"></div>
+<p>Tap a light to paint it, or a segment number to fill all 12. Black requests no RGB output.</p>
+<div class="checks"><button class="ghost" id="blocks">White / Blue / Red segments</button><button class="ghost" id="dots">Red / White / Blue lights</button></div></div>
+<div id="pods"></div>
+<p id="podInfo"></p>
+<p id="whiteHint">White in a pattern uses RGB and may look dim or purple. Choose White temperature for both strands to request native white with RGB set to zero.</p>
+<p id="protocol"></p>
+<div class="checks"><button id="sendDesign">Apply design</button><button id="trial" class="ghost">Timed test</button><button id="approve" hidden>Confirm visual result</button></div>
+<p id="designResult" role="status"></p>
+<p id="testHelp">Timed test · 45 seconds to walk outside, 90 seconds of display, then request the default white scheme or the original white setting if the default uses color. Start with both strands on. Pause scheduling first.</p>
+</article></div>
+<div id="routine" class="page" hidden>
+<form id="settings"><h2>Default routine</h2><p>Both strands · Each evening outside calendar overrides</p>
+<div class="inputs"><label>Saved scheme<select required id="defaultScheme"></select></label></div>
+<div class="inputs"><label>Start<select id="source"><option value="sunset">Sunset</option><option value="fixed">Fixed time</option></select></label>
+<label id="adjust">Offset (minutes)<input id="offset" type="number" min="-120" max="120" required></label>
+<label hidden id="fixed">On time<input id="on" min="03:00" type="time" value="18:00" required></label>
+<label>Off time<input id="off" type="time" required></label></div>
+<p>Sunset is calculated locally for New York City. For sunset, choose an off time after 9 PM plus the offset, or 12:00–12:59 AM. Changes take effect at the next scheduled action. Saving does not turn lights on.</p>
+<button>Save routine</button></form></div>
+<div id="calendar" class="page" hidden>
+<article><div class="bar"><button id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="forward" aria-label="Next month">›</button></div>
+<div id="grid"></div><div class="inputs"><label>Preview date<input type="date" min="2007-01-01" max="2099-12-31" id="day"></label><button id="add">Add event</button></div>
+<div id="sample"></div><p>Calendar previews never send commands. Events use the nightly start and stop times, including the final evening.</p></article>
+</div>
+<div id="events" class="page" hidden>
+<div class="bar"><h2>Scheduled events</h2><button id="newEvent">Add event</button></div>
+<div id="list"></div></div>
+<form id="event" hidden><h2 id="editTitle">New event</h2><label>Name<input required id="name" maxlength="48"></label>
+<div class="dates">
+<div>First evening<input type="hidden" id="first"><button type="button" id="firstButton" class="dateButton" aria-haspopup="dialog"></button></div>
+<div>Last evening<input type="hidden" id="end"><button type="button" id="endButton" class="dateButton" aria-haspopup="dialog"></button></div>
+</div>
+<p id="duration"></p>
+<dialog id="picker" aria-labelledby="pickerTitle">
+<div class="bar"><h2 id="pickerTitle"></h2><button type="button" class="ghost" id="closePicker" aria-label="Close date picker">×</button></div>
+<div class="pickerNav"><button id="backMonth" type="button" aria-label="Previous month">‹</button>
+<select id="pickMonth" aria-label="Month"></select><select id="pickYear" aria-label="Year"></select>
+<button id="nextMonth" type="button" aria-label="Next month">›</button></div>
+<div id="days"></div><p id="pickHint"></p>
+<div class="bar"><button type="button" class="ghost" id="today">Today</button><button type="button" id="same">Same as first evening</button></div>
+</dialog>
+<div class="checks"><label><input type="checkbox" id="annual"> Every year</label><label><input type="checkbox" id="enabled"> Event enabled</label></div>
+<label>Saved scheme<select required id="eventDesign"></select></label><div id="pattern"></div><p id="limit"></p>
+<div class="checks"><button>Save event</button><button type="button" class="ghost" id="cancel">Cancel</button><button type="button" class="ghost bad" id="delete">Delete</button></div></form>
+<div id="manual" class="page" hidden><form id="control">
+<div class="bar"><h2>Light controls</h2><small id="badge"></small></div>
+<div class="inputs">
+
+<label>Setting<select id="action"><option value="power">Power</option><option value="brightness">Brightness</option><option value="white">White temperature</option><option value="rgb">RGB colour</option></select></label>
+<label data-op="power">Power<select id="power"><option value="1">On</option><option value="0">Off</option></select></label>
+<label data-op="brightness" hidden>Brightness (%)<input disabled id="brightness" type="number" min="1" max="100" value="100" required></label>
+<label data-op="white" hidden>White (K)<input disabled id="white" type="number" min="2700" max="6500" value="4200" required></label>
+<label data-op="rgb" hidden>Colour<input disabled id="rgb" type="color" value="#ff6633"></label>
+<button id="apply" type="button" disabled>Apply</button></div>
+<p id="preview"></p><output role="status"></output></form>
+<details><summary>Controller diagnostics</summary><div id="cards"></div></details></div>
+<footer><span id="refresh"></span></footer>
+<p>Reported settings can persist while lights are off. They don’t confirm visible output.</p></section>
+<template><article><small></small><h2></h2><strong></strong><dl><dt>Brightness</dt><dd></dd><dt>Colour</dt><dd></dd><dt>Checked</dt><dd></dd></dl></article></template>
+<div id="notice" role="status" hidden></div></main></body></html>
